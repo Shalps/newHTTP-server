@@ -96,7 +96,7 @@ public class Server {
         return new Request(method,path,headers, body);
     }
 
-         private void sendResponse(BufferedOutputStream outputStream, int statusCode,String statusText,String contentType,byte[] contentLength) throws IOException {
+         public void sendResponse(BufferedOutputStream outputStream, int statusCode,String statusText,String contentType,byte[] contentLength) throws IOException {
              String response = "HTTP/1.1" +statusCode+" "+statusText+"\r\n" +
                      "Content-Type: " + contentType + "\r\n" +
                      "Content-Length: " + contentLength.length + "\r\n" +
